@@ -103,7 +103,8 @@
     render(
       '<section class="screen stack">' +
       '<h1>Vérifiez vos e-mails</h1>' +
-      '<p class="lead">Un code a été envoyé à <strong>' + esc(email) + '</strong>. Vous pouvez aussi cliquer sur le lien dans l\'e-mail.</p>' +
+      '<p class="lead">Un e-mail a été envoyé à <strong>' + esc(email) + '</strong>. Ouvrez-le sur ce téléphone et touchez le lien pour vous connecter.</p>' +
+      '<p class="hint">Si l\'e-mail contient un code à la place, saisissez-le ci-dessous.</p>' +
       '<form id="otp-form" class="stack">' +
       '<label for="otp">Code reçu par e-mail</label>' +
       '<input id="otp" inputmode="numeric" autocomplete="one-time-code" required>' +

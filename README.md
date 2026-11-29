@@ -14,8 +14,8 @@ A small, mobile-friendly bulletin board where verified neighbors post "J'ai beso
 
 1. **Supabase project:** create a project in an EU region (Frankfurt or Paris).
 2. **Database:** open *SQL Editor*, paste `supabase/schema.sql`, run it.
-3. **Login emails:** in *Authentication › Email Templates › Magic Link*, add the code to the email, for example: `<p>Votre code : <strong>{{ .Token }}</strong></p>`. In *Authentication › URL Configuration*, set the Site URL to the site's address (e.g. `https://entraide.izutech.fr`).
-4. **Config:** put the Project URL and the *anon public* key (Settings › API) in `site/js/config.js`. Never put the `service_role` key anywhere in this repo.
+3. **Login emails:** in *Authentication › URL Configuration*, set the Site URL to the site's address and add it to the redirect URLs. Supabase's built-in email sender only sends a few emails per hour and its templates can't be edited, so before inviting neighbors set up custom SMTP (*Authentication › Emails › SMTP Settings*, e.g. with an EU provider such as Brevo). Then you can translate the emails into French and add the code (`{{ .Token }}`) to the Magic Link template.
+4. **Config:** put the Project URL and the *publishable* key (Settings › API Keys) in `site/js/config.js`. Never put the `service_role` key anywhere in this repo.
 5. **First admin:** sign in once on the site, then run the snippet at the end of `schema.sql` with your email.
 6. **Hosting:** in the repo's *Settings › Pages*, set *Source* to *GitHub Actions*. Each push to `main` publishes `site/`.
 7. **Custom domain:** in *Settings › Pages › Custom domain*, enter e.g. `entraide.izutech.fr`, and at your DNS provider add a `CNAME` record from `entraide` to `izumiberat.github.io`. Tick *Enforce HTTPS* once it's available.
