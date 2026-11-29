@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#2F6B4F">
+<title>Entraide entre voisins</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app" aria-live="polite">
+<p class="loading">Chargement…</p>
+</main>
+<nav id="tabbar" class="tabbar" hidden>
+<a href="#/" data-tab="annonces">Annonces</a>
+<a href="#/publier" data-tab="publier">Publier</a>
+<a href="#/messages" data-tab="messages">Messages</a>
+<a href="#/profil" data-tab="profil">Profil</a>
+</nav>
+<script src="vendor/supabase-2.119.2.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
