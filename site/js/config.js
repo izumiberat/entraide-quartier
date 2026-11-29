@@ -5,5 +5,7 @@
 window.ENTRAIDE_CONFIG = {
   supabaseUrl: 'https://hoabzomqsusrwlcigfao.supabase.co',
   supabaseAnonKey: 'sb_publishable_4IBdmhVf2iqmbchJT0fFoQ_nPI5Pa3G',
-  neighborhoodName: '[NOM DU QUARTIER]',
+  // Nom affiché (« Entraide … »). Si le projet s'étend aux rues voisines,
+  // il suffit de changer ce nom : rien d'autre ne dépend de la rue.
+  neighborhoodName: 'Monseigneur Daguzan',
 };

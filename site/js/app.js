@@ -82,9 +82,9 @@
       '<form id="email-form" class="stack">' +
       '<label for="email">Votre adresse e-mail</label>' +
       '<input id="email" type="email" autocomplete="email" required>' +
-      '<button class="btn btn-primary" type="submit">Recevoir mon code</button>' +
+      '<button class="btn btn-primary" type="submit">Recevoir mon lien de connexion</button>' +
       '</form>' +
-      '<p class="hint">Pas de mot de passe : nous vous envoyons un code par e-mail. Réservé aux habitants vérifiés du quartier.</p>' +
+      '<p class="hint">Pas de mot de passe : nous vous envoyons un lien par e-mail. Réservé aux habitants vérifiés du quartier.</p>' +
       '<p class="error" role="alert" hidden></p>' +
       '<p class="small"><a href="confidentialite.html">Confidentialité</a></p>' +
       '</section>'
