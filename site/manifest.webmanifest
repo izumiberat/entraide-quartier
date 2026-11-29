@@ -1,0 +1,10 @@
+{
+  "name": "Entraide entre voisins",
+  "short_name": "Entraide",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBFAF7",
+  "theme_color": "#2F6B4F",
+  "lang": "fr",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
