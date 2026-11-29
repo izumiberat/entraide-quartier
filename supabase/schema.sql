@@ -87,18 +87,18 @@ create table public.reports (
 -- ---------------------------------------------------------------------------
 
 create or replace function public.is_verified() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = public, extensions as $$
   select coalesce((select verified from memberships where user_id = auth.uid()), false);
 $$;
 
 create or replace function public.is_admin() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = public, extensions as $$
   select coalesce((select is_admin from memberships where user_id = auth.uid()), false);
 $$;
 
 -- Inscription : la personne connectée enregistre son profil et son adresse.
 create or replace function public.register(p_first_name text, p_street text, p_full_address text, p_phone text default null)
-returns void language plpgsql security definer set search_path = public as $$
+returns void language plpgsql security definer set search_path = public, extensions as $$
 begin
   if auth.uid() is null then raise exception 'not authenticated'; end if;
   insert into profiles (id, first_name, street) values (auth.uid(), p_first_name, p_street)
@@ -111,7 +111,7 @@ end $$;
 -- Admin : génère un code à 6 caractères pour une personne en attente.
 -- Le code en clair n'est renvoyé qu'une fois, pour l'écrire sur la carte.
 create or replace function public.issue_code(p_user_id uuid) returns text
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   alphabet text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   code text := '';
@@ -128,7 +128,7 @@ end $$;
 
 -- Membre : saisit le code reçu. 5 essais maximum par code.
 create or replace function public.verify_code(p_code text) returns boolean
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   rec verification_codes%rowtype;
 begin
@@ -146,7 +146,7 @@ end $$;
 -- Admin : liste des personnes en attente, avec adresse.
 create or replace function public.pending_members()
 returns table (user_id uuid, first_name text, street text, full_address text, created_at timestamptz, code_issued boolean)
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql stable security definer set search_path = public, extensions as $$
 begin
   if not is_admin() then raise exception 'admin only'; end if;
   return query
@@ -161,7 +161,7 @@ end $$;
 
 -- Ouvrir (ou retrouver) la conversation sur une annonce.
 create or replace function public.start_conversation(p_post_id uuid) returns uuid
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   conv_id uuid;
 begin
@@ -176,7 +176,7 @@ begin
 end $$;
 
 create or replace function public.is_participant(p_conv uuid) returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = public, extensions as $$
   select exists (
     select 1 from conversations c join posts p on p.id = c.post_id
     where c.id = p_conv and (c.responder_id = auth.uid() or p.author_id = auth.uid())
@@ -255,7 +255,7 @@ grant execute on all functions in schema public to authenticated;
 -- ---------------------------------------------------------------------------
 -- Annonces expirées → résolues ; annonces closes depuis 6 mois → supprimées.
 create or replace function public.cleanup_old_posts() returns void
-language sql security definer set search_path = public as $$
+language sql security definer set search_path = public, extensions as $$
   update posts set status = 'resolved' where status = 'open' and expires_at < now();
   delete from posts where status <> 'open' and created_at < now() - interval '6 months';
 $$;
