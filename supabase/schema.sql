@@ -240,6 +240,12 @@ create policy reports_insert on public.reports for insert
 create policy reports_select on public.reports for select
   using (is_admin());
 
+-- Accès aux tables : jamais pour les visiteurs non connectés (anon) ;
+-- pour les personnes connectées, la RLS ci-dessus décide ligne par ligne.
+-- (Nécessaire quand l'option « Grant API access to new tables automatically » est décochée.)
+revoke all on all tables in schema public from anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+
 -- Les fonctions sont appelables par les personnes connectées uniquement.
 revoke execute on all functions in schema public from anon, public;
 grant execute on all functions in schema public to authenticated;
