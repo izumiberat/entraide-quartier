@@ -20,6 +20,18 @@ A small, mobile-friendly bulletin board where verified neighbors post "J'ai beso
 6. **Hosting:** in the repo's *Settings › Pages*, set *Source* to *GitHub Actions*. Each push to `main` publishes `site/`.
 7. **Custom domain:** in *Settings › Pages › Custom domain*, enter e.g. `entraide.izutech.fr`, and at your DNS provider add a `CNAME` record from `entraide` to `izumiberat.github.io`. Tick *Enforce HTTPS* once it's available.
 
+8. **Email alerts:** in Brevo, create an API key (*Settings › SMTP & API › API Keys*; this is not the SMTP key). If *Security › Authorized IPs* blocks unknown IP addresses, turn that off for API keys, because Supabase's address isn't fixed. In Supabase, open *Vault* and add the key as a secret named `brevo_api_key`. Then paste `supabase/notifications.sql` in the *SQL Editor* and run it. The site address and sender are in the `email_config` table.
+
+## Email alerts
+
+| Email | Who | When |
+| --- | --- | --- |
+| "… vous a écrit" | the other person in the conversation | within about 5 minutes, at most one per conversation every 15 minutes |
+| Daily summary | every verified member, unless turned off in *Profil* | 6 pm Paris time, only if a neighbor posted something new |
+| "Nouvelle inscription" | admins | within about 5 minutes, at most one every 15 minutes |
+
+Emails are plain text and never contain private messages or postal addresses. To check delivery, run `select kind, created_at, attempts, sent_at from email_outbox order by id desc` in the SQL Editor; for Brevo's error message, look at `net._http_response` (kept for 6 hours). A failed send is tried 5 times. To pause everything, delete the `brevo_api_key` secret.
+
 ## Run locally
 
 ```sh
@@ -37,4 +49,4 @@ Then open http://localhost:8000 (add `http://localhost:8000` to Supabase's allow
 
 ## Not yet included
 
-Profile photos, email alerts by category, editing a profile, account self-deletion, and admin tools beyond codes and reports. See the v1 spec for the full list.
+Profile photos, choosing alert categories, editing a profile, account self-deletion, and admin tools beyond codes and reports. See the v1 spec for the full list.

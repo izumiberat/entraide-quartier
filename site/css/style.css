@@ -159,3 +159,8 @@ a.card:hover { border-color: var(--accent); color: var(--ink); }
   color: var(--ink-2); text-decoration: none; font-size: 0.85rem; border-radius: 12px;
 }
 .tabbar a[aria-current="page"] { color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+
+/* Case à cocher (profil) */
+.check { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 400; cursor: pointer; }
+.check input { width: 24px; height: 24px; min-height: 0; flex-shrink: 0; accent-color: var(--accent); }
+#digest-box[hidden] { display: none; }
