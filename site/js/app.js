@@ -387,11 +387,35 @@
       '<span><strong>' + esc(me.profile.first_name) + '</strong><br><span class="muted">' + esc(me.profile.street) + '</span></span></div>' +
       '<p class="muted">' + esc(me.email) + '</p>' +
       (me.membership && me.membership.is_admin ? '<a class="btn btn-secondary" href="#/admin">Espace admin</a>' : '') +
+      '<div id="digest-box" class="stack" hidden>' +
+      '<label class="check"><input type="checkbox" id="digest"> <span>Recevoir chaque soir un e-mail avec les nouvelles annonces</span></label>' +
+      '<p class="hint" id="digest-status" role="status">Un e-mail vous prévient toujours quand un voisin vous écrit.</p>' +
+      '</div>' +
       '<a class="btn btn-secondary" href="confidentialite.html">Confidentialité et suppression du compte</a>' +
       '<button class="btn btn-link" id="logout" type="button">Se déconnecter</button>' +
       '</section>'
     );
     on('#logout', 'click', logout);
+    loadDigestPref();
+  }
+
+  // Résumé quotidien : activé tant que la personne ne l'a pas coupé.
+  async function loadDigestPref() {
+    var r = await db.from('email_prefs').select('daily_digest').eq('user_id', me.id).maybeSingle();
+    var input = $('#digest');
+    if (r.error || !input) return; // alertes pas encore installées, ou page quittée
+    input.checked = r.data ? r.data.daily_digest : true;
+    $('#digest-box').hidden = false;
+    input.addEventListener('change', async function () {
+      var wanted = input.checked;
+      var status = $('#digest-status');
+      input.disabled = true;
+      var u = await db.from('email_prefs').upsert({ user_id: me.id, daily_digest: wanted });
+      input.disabled = false;
+      if (u.error) input.checked = !wanted;
+      status.textContent = u.error ? "Le réglage n'a pas été enregistré. Réessayez."
+        : wanted ? 'Résumé du soir activé.' : 'Résumé du soir désactivé. Un e-mail vous prévient toujours quand un voisin vous écrit.';
+    });
   }
 
   async function viewAdmin() {
